@@ -28,18 +28,18 @@ func setupCache() *manager {
 }
 
 func TestCacheUnique(t *testing.T) {
-	addresses0 := []string{"tcp://192.0.2.44:22000", "tcp://192.0.2.42:22000"}
-	addresses1 := []string{"tcp://192.0.2.43:22000", "tcp://192.0.2.42:22000"}
+	addresses0 := []string{"tcp://192.0.2.44:9000", "tcp://192.0.2.42:9000"}
+	addresses1 := []string{"tcp://192.0.2.43:9000", "tcp://192.0.2.42:9000"}
 
 	// what we expect from just addresses0
-	addresses0Sorted := []string{"tcp://192.0.2.42:22000", "tcp://192.0.2.44:22000"}
+	addresses0Sorted := []string{"tcp://192.0.2.42:9000", "tcp://192.0.2.44:9000"}
 
 	// what we expect from addresses0+addresses1
 	totalSorted := []string{
-		"tcp://192.0.2.42:22000",
+		"tcp://192.0.2.42:9000",
 		// no duplicate .42
-		"tcp://192.0.2.43:22000",
-		"tcp://192.0.2.44:22000",
+		"tcp://192.0.2.43:9000",
+		"tcp://192.0.2.44:9000",
 	}
 
 	c := setupCache()

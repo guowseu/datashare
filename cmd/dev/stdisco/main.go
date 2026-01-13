@@ -27,7 +27,7 @@ import (
 var (
 	all  = false // print all packets, not just first from each device/source
 	fake = false // send fake packets to lure out other devices faster
-	mc   = "[ff12::8384]:21027"
+	mc   = "[ff12::8989]:21027"
 	bc   = 21027
 )
 

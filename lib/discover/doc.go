@@ -19,7 +19,7 @@ course up to the discovery server). The POST has a JSON payload listing direct
 connection addresses (if any) and relay addresses (if any).
 
 	{
-		direct: ["tcp://192.0.2.45:22000", "tcp://:22202"],
+		direct: ["tcp://192.0.2.45:9000", "tcp://:22202"],
 		relays: [{"url": "relay://192.0.2.99:22028", "latency": 142}]
 	}
 
@@ -27,8 +27,8 @@ It's OK for either of the "direct" or "relays" fields to be either the empty
 list ([]), null, or missing entirely. An announcement with both fields missing
 or empty is however not useful...
 
-Any empty or unspecified IP addresses (i.e. addresses like tcp://:22000,
-tcp://0.0.0.0:22000, tcp://[::]:22000) are interpreted as referring to the
+Any empty or unspecified IP addresses (i.e. addresses like tcp://:9000,
+tcp://0.0.0.0:9000, tcp://[::]:9000) are interpreted as referring to the
 source IP address of the announcement.
 
 The device ID of the announcing device is not part of the announcement.

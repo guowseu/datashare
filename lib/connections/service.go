@@ -862,7 +862,7 @@ func (s *service) CommitConfiguration(from, to config.Configuration) bool {
 		// avoid misunderstandings. We do not just use the canonicalized
 		// version, because an URL that looks very similar to a human might
 		// mean something entirely different to the computer (e.g.,
-		// tcp:/127.0.0.1:22000 in fact being equivalent to tcp://:22000).
+		// tcp:/127.0.0.1:9000 in fact being equivalent to tcp://:9000).
 		if canonical := uri.String(); canonical != addr {
 			slog.Error("Skipping malformed listener URL (not canonical)", slogutil.URI(addr))
 			continue

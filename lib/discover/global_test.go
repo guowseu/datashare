@@ -104,7 +104,7 @@ func TestGlobalOverHTTP(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::22000" {
+	if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::9000" {
 		t.Errorf("incorrect addresses list: %+v", addresses)
 	}
 }
@@ -142,7 +142,7 @@ func TestGlobalOverHTTPS(t *testing.T) {
 	url = "https://" + list.Addr().String() + "?insecure"
 	if addresses, err := testLookup(url); err != nil {
 		t.Fatalf("unexpected error: %v", err)
-	} else if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::22000" {
+	} else if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::9000" {
 		t.Errorf("incorrect addresses list: %+v", addresses)
 	}
 
@@ -160,7 +160,7 @@ func TestGlobalOverHTTPS(t *testing.T) {
 	url = "https://" + list.Addr().String() + "?id=" + id.String()
 	if addresses, err := testLookup(url); err != nil {
 		t.Fatalf("unexpected error: %v", err)
-	} else if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::22000" {
+	} else if len(addresses) != 1 || addresses[0] != "tcp://192.0.2.42::9000" {
 		t.Errorf("incorrect addresses list: %+v", addresses)
 	}
 }
@@ -203,7 +203,7 @@ func TestGlobalAnnounce(t *testing.T) {
 		time.Sleep(100 * time.Millisecond)
 	}
 
-	if !strings.Contains(string(s.announce), "tcp://0.0.0.0:22000") {
+	if !strings.Contains(string(s.announce), "tcp://0.0.0.0:9000") {
 		t.Errorf("announce missing address: %q", s.announce)
 	}
 }
@@ -235,16 +235,16 @@ func (s *fakeDiscoveryServer) handler(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(204)
 	} else {
 		w.Header().Set("Content-Type", "application/json")
-		w.Write([]byte(`{"addresses":["tcp://192.0.2.42::22000"], "relays":[{"url": "relay://192.0.2.43:443", "latency": 42}]}`))
+		w.Write([]byte(`{"addresses":["tcp://192.0.2.42::9000"], "relays":[{"url": "relay://192.0.2.43:443", "latency": 42}]}`))
 	}
 }
 
 type fakeAddressLister struct{}
 
 func (*fakeAddressLister) ExternalAddresses() []string {
-	return []string{"tcp://0.0.0.0:22000"}
+	return []string{"tcp://0.0.0.0:9000"}
 }
 
 func (*fakeAddressLister) AllAddresses() []string {
-	return []string{"tcp://0.0.0.0:22000", "tcp://192.168.0.1:22000"}
+	return []string{"tcp://0.0.0.0:9000", "tcp://192.168.0.1:9000"}
 }

@@ -23,7 +23,7 @@
         <apikey>136020D511BF136020D511BF136020D511BF</apikey>
     </gui>
     <options>
-        <listenAddress>0.0.0.0:22000</listenAddress>
+        <listenAddress>0.0.0.0:9000</listenAddress>
         <globalAnnounceServer>udp4://announce.syncthing.net:22026</globalAnnounceServer>
         <globalAnnounceServer>udp6://announce-v6.syncthing.net:22026</globalAnnounceServer>
         <globalAnnounceEnabled>true</globalAnnounceEnabled>

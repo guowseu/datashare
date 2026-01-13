@@ -30,40 +30,40 @@ func TestFixupAddresses(t *testing.T) {
 		out    []string
 	}{
 		{ // verbatim passthrough
-			in:  []string{"tcp://1.2.3.4:22000"},
-			out: []string{"tcp://1.2.3.4:22000"},
+			in:  []string{"tcp://1.2.3.4:9000"},
+			out: []string{"tcp://1.2.3.4:9000"},
 		}, { // unspecified replaced by remote
-			remote: addr("1.2.3.4", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://1.2.3.4:22000", "tcp://192.0.2.42:22000"},
+			remote: addr("1.2.3.4", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://1.2.3.4:9000", "tcp://192.0.2.42:9000"},
 		}, { // unspecified not used as replacement
-			remote: addr("0.0.0.0", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("0.0.0.0", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // unspecified not used as replacement
-			remote: addr("::", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("::", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // localhost not used as replacement
-			remote: addr("127.0.0.1", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("127.0.0.1", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // localhost not used as replacement
-			remote: addr("::1", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("::1", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // multicast not used as replacement
-			remote: addr("224.0.0.1", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("224.0.0.1", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // multicast not used as replacement
-			remote: addr("ff80::42", 22000),
-			in:     []string{"tcp://:22000", "tcp://192.0.2.42:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("ff80::42", 9000),
+			in:     []string{"tcp://:9000", "tcp://192.0.2.42:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // explicitly announced weirdness is also filtered
-			remote: addr("192.0.2.42", 22000),
-			in:     []string{"tcp://:22000", "tcp://127.1.2.3:22000", "tcp://[::1]:22000", "tcp://[ff80::42]:22000"},
-			out:    []string{"tcp://192.0.2.42:22000"},
+			remote: addr("192.0.2.42", 9000),
+			in:     []string{"tcp://:9000", "tcp://127.1.2.3:9000", "tcp://[::1]:9000", "tcp://[ff80::42]:9000"},
+			out:    []string{"tcp://192.0.2.42:9000"},
 		}, { // port remapping
 			remote: addr("123.123.123.123", 9000),
 			in:     []string{"tcp://0.0.0.0:0"},
@@ -82,12 +82,12 @@ func TestFixupAddresses(t *testing.T) {
 			out:    []string{"tcp://44.44.44.44:9000"},
 		}, { // remote ip nil
 			remote: addr("", 9000),
-			in:     []string{"tcp://:22000", "tcp://44.44.44.44:9000"},
+			in:     []string{"tcp://:9000", "tcp://44.44.44.44:9000"},
 			out:    []string{"tcp://44.44.44.44:9000"},
 		}, { // remote port 0
 			remote: addr("123.123.123.123", 0),
-			in:     []string{"tcp://:22000", "tcp://44.44.44.44"},
-			out:    []string{"tcp://123.123.123.123:22000"},
+			in:     []string{"tcp://:9000", "tcp://44.44.44.44"},
+			out:    []string{"tcp://123.123.123.123:9000"},
 		},
 	}
 

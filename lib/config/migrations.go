@@ -336,7 +336,7 @@ func migrateToConfigV14(cfg *Configuration) {
 	cfg.Options.NATTimeoutS = cfg.Options.DeprecatedUPnPTimeoutS
 	cfg.Options.DeprecatedUPnPTimeoutS = 0
 
-	// Replace the default listen address "tcp://0.0.0.0:22000" with the
+	// Replace the default listen address "tcp://0.0.0.0:9000" with the
 	// string "default", but only if we also have the default relay pool
 	// among the relay servers as this is implied by the new "default"
 	// entry.
@@ -344,7 +344,7 @@ func migrateToConfigV14(cfg *Configuration) {
 	for _, raddr := range cfg.Options.DeprecatedRelayServers {
 		if raddr == "dynamic+https://relays.syncthing.net/endpoint" {
 			for i, addr := range cfg.Options.RawListenAddresses {
-				if addr == "tcp://0.0.0.0:22000" {
+				if addr == "tcp://0.0.0.0:9000" {
 					cfg.Options.RawListenAddresses[i] = "default"
 					hasDefault = true
 					break
@@ -444,7 +444,7 @@ func migrateToConfigV12(cfg *Configuration) {
 
 	// Use new multicast group
 	if cfg.Options.LocalAnnMCAddr == "[ff32::5222]:21026" {
-		cfg.Options.LocalAnnMCAddr = "[ff12::8384]:21027"
+		cfg.Options.LocalAnnMCAddr = "[ff12::8989]:21027"
 	}
 
 	// Use new local discovery port

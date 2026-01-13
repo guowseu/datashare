@@ -34,16 +34,16 @@ import (
 func TestFixupPort(t *testing.T) {
 	cases := [][2]string{
 		{"tcp://1.2.3.4:5", "tcp://1.2.3.4:5"},
-		{"tcp://1.2.3.4:", "tcp://1.2.3.4:22000"},
-		{"tcp://1.2.3.4", "tcp://1.2.3.4:22000"},
-		{"tcp://[fe80::1]", "tcp://[fe80::1]:22000"},
-		{"tcp://[fe80::1]:", "tcp://[fe80::1]:22000"},
-		{"tcp://[fe80::1]:22000", "tcp://[fe80::1]:22000"},
-		{"tcp://[fe80::1]:22000", "tcp://[fe80::1]:22000"},
-		{"tcp://[fe80::1%25abc]", "tcp://[fe80::1%25abc]:22000"},
-		{"tcp://[fe80::1%25abc]:", "tcp://[fe80::1%25abc]:22000"},
-		{"tcp://[fe80::1%25abc]:22000", "tcp://[fe80::1%25abc]:22000"},
-		{"tcp://[fe80::1%25abc]:22000", "tcp://[fe80::1%25abc]:22000"},
+		{"tcp://1.2.3.4:", "tcp://1.2.3.4:9000"},
+		{"tcp://1.2.3.4", "tcp://1.2.3.4:9000"},
+		{"tcp://[fe80::1]", "tcp://[fe80::1]:9000"},
+		{"tcp://[fe80::1]:", "tcp://[fe80::1]:9000"},
+		{"tcp://[fe80::1]:9000", "tcp://[fe80::1]:9000"},
+		{"tcp://[fe80::1]:9000", "tcp://[fe80::1]:9000"},
+		{"tcp://[fe80::1%25abc]", "tcp://[fe80::1%25abc]:9000"},
+		{"tcp://[fe80::1%25abc]:", "tcp://[fe80::1%25abc]:9000"},
+		{"tcp://[fe80::1%25abc]:9000", "tcp://[fe80::1%25abc]:9000"},
+		{"tcp://[fe80::1%25abc]:9000", "tcp://[fe80::1%25abc]:9000"},
 	}
 
 	for _, tc := range cases {
@@ -51,9 +51,9 @@ func TestFixupPort(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		u1 := fixupPort(u0, 22000).String()
+		u1 := fixupPort(u0, 9000).String()
 		if u1 != tc[1] {
-			t.Errorf("fixupPort(%q, 22000) => %q, expected %q", tc[0], u1, tc[1])
+			t.Errorf("fixupPort(%q, 9000) => %q, expected %q", tc[0], u1, tc[1])
 		}
 	}
 }

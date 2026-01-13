@@ -29,10 +29,10 @@ syncthing.config(function ($httpProvider, $translateProvider, LocaleServiceProvi
         prefix: 'assets/lang/lang-',
         suffix: '.json'
     });
-    $translateProvider.fallbackLanguage('en');
+    $translateProvider.fallbackLanguage('zh-CN');
 
     LocaleServiceProvider.setAvailableLocales(validLangs);
-    LocaleServiceProvider.setDefaultLocale('en');
+    LocaleServiceProvider.setDefaultLocale('zh-CN');
 
     $httpProvider.useApplyAsync(true);
 

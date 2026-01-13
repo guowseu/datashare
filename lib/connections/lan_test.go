@@ -20,13 +20,13 @@ func TestIsLANHost(t *testing.T) {
 		lan  bool
 	}{
 		// loopback
-		{"127.0.0.1:22000", true},
+		{"127.0.0.1:9000", true},
 		{"127.0.0.1", true},
 		// local nets
-		{"10.20.30.40:22000", true},
+		{"10.20.30.40:9000", true},
 		{"10.20.30.40", true},
 		// neither
-		{"192.0.2.1:22000", false},
+		{"192.0.2.1:9000", false},
 		{"192.0.2.1", false},
 		// doesn't resolve
 		{"[banana::phone]:hello", false},

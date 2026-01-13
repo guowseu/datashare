@@ -45,59 +45,13 @@ angular.module('syncthing.core')
 
             function autoConfigLocale() {
                 var params = $location.search();
-                var savedLang;
-                if (_localStorage) {
-                    savedLang = _localStorage[_SYNLANG];
-                }
+                var locale = _defaultLocale;
 
                 if (params.lang) {
-                    useLocale(params.lang, true);
-                } else if (savedLang) {
-                    useLocale(savedLang);
-                } else {
-                    readBrowserLocales().success(function (langs) {
-                        // Find the first language in the list provided by the user's browser
-                        // that is a prefix of a language we have available. That is, "en"
-                        // sent by the browser will match "en" or "en-US", while "zh-TW" will
-                        // match only "zh-TW" and not "zh" or "zh-CN".
-
-                        var i,
-                            browserLang,
-                            matching,
-                            locale = _defaultLocale; // Fallback if nothing matched
-
-                        for (i = 0; i < langs.length; i++) {
-                            browserLang = langs[i];
-
-                            if (browserLang.length < 2) {
-                                continue;
-                            }
-
-                            matching = _availableLocales.filter(function (possibleLang) {
-                                // The langs returned by the /rest/svc/langs call will be in
-                                // lower case. We compare to the lowercase version of the
-                                // language code we have as well.
-                                possibleLang = possibleLang.toLowerCase();
-                                if (possibleLang.indexOf(browserLang) !== 0) {
-                                    // Prefix does not match
-                                    return false;
-                                }
-                                if (possibleLang.length > browserLang.length) {
-                                    // Must match up to the next hyphen separator
-                                    return possibleLang[browserLang.length] === '-';
-                                }
-                                // Same length, exact match
-                                return true;
-                            });
-
-                            if (matching.length >= 1) {
-                                locale = matching[0];
-                                break;
-                            }
-                        }
-                        useLocale(locale);
-                    });
+                    locale = params.lang;
                 }
+
+                useLocale(locale, true);
             }
 
             function useLocale(language, save2Storage) {

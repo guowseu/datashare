@@ -15,7 +15,7 @@
   <link rel="shortcut icon" href="assets/img/favicon-default.png" ng-href="assets/img/favicon-{{syncthingStatus()}}.png" type="image/x-icon"/>
   <link rel="mask-icon" href="assets/img/safari-pinned-tab.svg" color="#0882c8"/>
 
-  <title ng-bind="thisDeviceName() + ' | Syncthing'"></title>
+  <title ng-bind="thisDeviceName() + ' | DataShare'"></title>
   <link href="vendor/bootstrap/css/bootstrap.css" rel="stylesheet"/>
   <link href="vendor/daterangepicker/daterangepicker.css" rel="stylesheet"/>
   <link href="assets/font/raleway.css" rel="stylesheet"/>
@@ -26,18 +26,18 @@
   <link href="assets/css/theme.css" rel="stylesheet"/>
 </head>
 
-<body>
+<body ng-class="{'login-active': !authenticated}">
   <noscript>
-    <nav class="navbar navbar-top navbar-default" role="navigation">
+    <nav class="navbar navbar-top navbar-default" role="navigation" ng-if="authenticated">
       <div class="container">
-        <span class="navbar-brand" aria-hidden="true">
-          <img class="logo hidden-xs" src="assets/img/logo-horizontal.svg" height="32" width="117" alt=""/>
-          <img class="logo hidden visible-xs" src="assets/img/favicon-default.png" height="32" alt=""/>
+        <span class="navbar-brand navbar-brand-text" aria-hidden="true">
+          <img class="navbar-brand-logo" src="assets/img/datashare_logo.png" alt="Datashare"/>
+          Datashare
         </span>
       </div>
     </nav>
 
-    <div class="container content">
+    <div class="container content" ng-class="{'login-container-full': !authenticated}">
       <div class="row">
         <div class="col-md-12">
           <div class="panel panel-danger">
@@ -65,13 +65,13 @@
     <div ng-if="version.isBeta" ng-include="'syncthing/development/logbar.html'"></div>
     <!-- Top bar -->
 
-    <nav class="navbar navbar-top navbar-default" role="navigation">
+    <nav class="navbar navbar-top navbar-modern" role="navigation" ng-if="authenticated">
       <div class="container">
-        <span class="navbar-brand" aria-hidden="true">
-          <img class="logo hidden-xs" src="assets/img/logo-horizontal.svg" height="32" width="117" alt=""/>
-          <img class="logo hidden visible-xs" src="assets/img/favicon-default.png" height="32" alt=""/>
+        <span class="navbar-brand navbar-brand-text" aria-hidden="true">
+          <img class="navbar-brand-logo" src="assets/img/logo.svg" alt="DataShare"/>
+          <span class="navbar-brand-name">DataShare</span>
         </span>
-        <p ng-if="authenticated" class="navbar-text hidden-xs" ng-class="{'hidden-sm':upgradeInfo && upgradeInfo.newer}">{{thisDeviceName()}}</p>
+        <p ng-if="authenticated" class="navbar-text navbar-device-name hidden-xs" ng-class="{'hidden-sm':upgradeInfo && upgradeInfo.newer}">{{thisDeviceName()}}</p>
         <ul class="nav navbar-nav navbar-right">
           <li ng-if="upgradeInfo && upgradeInfo.newer" class="upgrade-newer">
             <button type="button" class="btn navbar-btn btn-primary btn-sm" data-toggle="modal" data-target="#upgrade">
@@ -84,29 +84,6 @@
               <span class="fas fa-arrow-circle-up"></span>
               <span class="hidden-xs" translate translate-value-version="{{upgradeInfo.latest}}">Upgrade To {%version%}</span>
             </button>
-          </li>
-          <li class="dropdown" language-select></li>
-          <li class="dropdown action-menu">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-              <span class="fa fa-question-circle"></span>
-              <span class="hidden-xs" translate>Help</span>
-              <span class="caret"></span>
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="navbar-link" href="{{docsURL('intro/gui')}}" target="_blank"><span class="fa fa-fw fa-info-circle"></span>&nbsp;<span translate>Introduction</span></a></li>
-              <li class="divider" aria-hidden="true"></li>
-              <li><a class="navbar-link" href="https://syncthing.net/" target="_blank"><span class="fa fa-fw fa-home"></span>&nbsp;<span translate>Home page</span></a></li>
-              <li><a class="navbar-link" href="{{docsURL()}}" target="_blank"><span class="fa fa-fw fa-book"></span>&nbsp;<span translate>Documentation</span></a></li>
-              <li><a class="navbar-link" href="https://forum.syncthing.net" target="_blank"><span class="fa fa-fw fa-users"></span>&nbsp;<span translate>Support</span></a></li>
-              <li class="divider" aria-hidden="true"></li>
-              <li><a class="navbar-link" href="https://github.com/syncthing/syncthing/releases" target="_blank"><span class="fa fa-fw fa-file-text"></span>&nbsp;<span translate>Changelog</span></a></li>
-              <li><a class="navbar-link" href="https://data.syncthing.net/" target="_blank"><span class="fa fa-fw fa-bar-chart"></span>&nbsp;<span translate>Statistics</span></a></li>
-              <li class="divider" aria-hidden="true"></li>
-              <li><a class="navbar-link" href="https://github.com/syncthing/syncthing/issues" target="_blank"><span class="fa fa-fw fa-bug"></span>&nbsp;<span translate>Bugs</span></a></li>
-              <li><a class="navbar-link" href="https://github.com/syncthing/syncthing" target="_blank"><span class="fa fa-fw fa-file-code-o"></span>&nbsp;<span translate>Source Code</span></a></li>
-              <li class="divider" aria-hidden="true"></li>
-              <li><a href="" ng-click="about.show()"><span class="fa fa-fw fa-heart"></span>&nbsp;<span translate>About</span></a></li>
-            </ul>
           </li>
           <li ng-if="authenticated" class="dropdown action-menu">
             <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
@@ -131,7 +108,7 @@
       </div>
     </nav>
 
-    <div class="container content">
+    <div class="container content" ng-class="{'login-container-full': !authenticated}">
 
       <!-- Panel: Open, no auth -->
 
@@ -338,40 +315,89 @@
       </div>
 
       <!-- Login form -->
-      <div ng-if="!authenticated" class="center-block">
-        <h3 translate>Authentication Required</h3>
-
-        <form ng-submit="authenticatePassword()">
-          <div class="form-group">
-            <label for="user" translate>User</label>
-            <input id="user" class="form-control" type="text" name="user" ng-model="login.username" autofocus required autocomplete="username" />
-          </div>
-
-          <div class="form-group">
-            <label for="password" translate>Password</label>
-            <input id="password" class="form-control" type="password" name="password" ng-model="login.password" ng-trim="false" autocomplete="current-password" />
-          </div>
-
-          <div class="form-group">
-            <label>
-              <input type="checkbox" ng-model="login.stayLoggedIn" >&nbsp;<span translate>Stay logged in</span>
-            </label>
-          </div>
-
-          <div class="row">
-            <div class="col-md-9 login-form-messages">
-              <p ng-if="login.errors.badLogin" class="text-danger" translate>
-                Incorrect user name or password.
-              </p>
-              <p ng-if="login.errors.failed" class="text-danger" translate>
-                Login failed, see Syncthing logs for details.
-              </p>
-            </div>
-            <div class="col-md-3 text-right">
-              <button type="submit" id="submit" class="btn btn-default" ng-disabled="login.inProgress" translate>Log In</button>
+      <div ng-if="!authenticated" class="login-layout login-fullwidth">
+        <div class="login-left">
+          <div class="login-left-header">
+            <img src="assets/img/logo.svg" alt="DataShare" class="login-logo-large login-logo-svg" />
+            <div class="login-brand-text">
+              <div class="login-brand-title">DataShare</div>
+              <div class="login-brand-sub">企业级安全文件同步平台</div>
             </div>
           </div>
-        </form>
+          <h1 class="login-left-desc">让数据流转<br/>安全无忧</h1>
+          <div class="login-feature-grid">
+            <div class="login-feature-card">
+              <span class="fa fa-shield"></span>
+              <div>
+                <div class="login-feature-title">端到端加密</div>
+                <div class="login-feature-sub">军用级加密标准，数据全程保护</div>
+              </div>
+            </div>
+            <div class="login-feature-card">
+              <span class="fa fa-bolt"></span>
+              <div>
+                <div class="login-feature-title">闪电传输</div>
+                <div class="login-feature-sub">智能压缩算法，极速同步体验</div>
+              </div>
+            </div>
+            <div class="login-feature-card">
+              <span class="fa fa-sync"></span>
+              <div>
+                <div class="login-feature-title">实时同步</div>
+                <div class="login-feature-sub">跨平台多设备，无缝衔接</div>
+              </div>
+            </div>
+            <div class="login-feature-card">
+              <span class="fa fa-cloud"></span>
+              <div>
+                <div class="login-feature-title">私有部署</div>
+                <div class="login-feature-sub">数据主权自主，完全可控</div>
+              </div>
+            </div>
+          </div>
+          <div class="login-footer">© 2026 DataShare. All rights reserved. | 隐私政策 | 服务条款</div>
+        </div>
+        <div class="login-right">
+          <div class="login-card-elevated">
+            <div class="login-card-title">欢迎回来</div>
+            <div class="login-card-sub">登录您的账户以开始同步</div>
+            <form ng-submit="authenticatePassword()">
+              <div class="form-group">
+                <label for="user" class="login-label">账号</label>
+                <div class="input-icon">
+                  <span class="fa fa-user"></span>
+                  <input id="user" class="form-control login-input" type="text" name="user" ng-model="login.username" autofocus required autocomplete="username" placeholder="请输入账号" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="password" class="login-label">密码</label>
+                <div class="input-icon">
+                  <span class="fa fa-lock"></span>
+                  <input id="password" class="form-control login-input" type="password" name="password" ng-model="login.password" ng-trim="false" autocomplete="current-password" placeholder="请输入密码" />
+                </div>
+              </div>
+
+              <div class="form-group login-remember">
+                <label class="checkbox-inline">
+                  <input type="checkbox" ng-model="login.stayLoggedIn" />&nbsp;<span translate>Stay logged in</span>
+                </label>
+              </div>
+
+              <div class="login-form-messages">
+                <p ng-if="login.errors.badLogin" class="text-danger" translate>
+                  Incorrect user name or password.
+                </p>
+                <p ng-if="login.errors.failed" class="text-danger" translate>
+                  Login failed, see Syncthing logs for details.
+                </p>
+              </div>
+
+              <button type="submit" id="submit" class="btn btn-primary btn-block login-submit" ng-disabled="login.inProgress" translate>Log In</button>
+            </form>
+            <div class="login-help-text">需要帮助？<a href="#">联系管理员</a></div>
+          </div>
+        </div>
       </div>
 
       <!-- First regular row -->

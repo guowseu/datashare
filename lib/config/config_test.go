@@ -54,12 +54,12 @@ func TestDefaultValues(t *testing.T) {
 		Version: CurrentVersion,
 		Folders: []FolderConfiguration{},
 		Options: OptionsConfiguration{
-			RawListenAddresses:        []string{"default"},
-			RawGlobalAnnServers:       []string{"default"},
-			GlobalAnnEnabled:          true,
-			LocalAnnEnabled:           true,
-			LocalAnnPort:              21027,
-			LocalAnnMCAddr:            "[ff12::8384]:21027",
+				RawListenAddresses:        []string{"default"},
+				RawGlobalAnnServers:       []string{"default"},
+				GlobalAnnEnabled:          true,
+				LocalAnnEnabled:           true,
+				LocalAnnPort:              21027,
+				LocalAnnMCAddr:            "[ff12::8989]:21027",
 			MaxSendKbps:               0,
 			MaxRecvKbps:               0,
 			ReconnectIntervalS:        60,
@@ -863,7 +863,7 @@ func TestV14ListenAddressesMigration(t *testing.T) {
 	tcs := [][3][]string{
 		// Default listen plus default relays is now "default"
 		{
-			{"tcp://0.0.0.0:22000"},
+			{"tcp://0.0.0.0:9000"},
 			{"dynamic+https://relays.syncthing.net/endpoint"},
 			{"default"},
 		},
@@ -872,27 +872,27 @@ func TestV14ListenAddressesMigration(t *testing.T) {
 		// user has gone to some trouble to get the empty string in the
 		// config to start with...
 		{
-			{"tcp://0.0.0.0:22000"}, // old listen addrs
+			{"tcp://0.0.0.0:9000"}, // old listen addrs
 			{""},                    // old relay addrs
-			{"tcp://0.0.0.0:22000"}, // new listen addrs
+			{"tcp://0.0.0.0:9000"}, // new listen addrs
 		},
 		// Default listen plus non-default relays gets copied verbatim
 		{
-			{"tcp://0.0.0.0:22000"},
+			{"tcp://0.0.0.0:9000"},
 			{"dynamic+https://other.example.com"},
-			{"tcp://0.0.0.0:22000", "dynamic+https://other.example.com"},
+			{"tcp://0.0.0.0:9000", "dynamic+https://other.example.com"},
 		},
 		// Non-default listen plus default relays gets copied verbatim
 		{
-			{"tcp://1.2.3.4:22000"},
+			{"tcp://1.2.3.4:9000"},
 			{"dynamic+https://relays.syncthing.net/endpoint"},
-			{"tcp://1.2.3.4:22000", "dynamic+https://relays.syncthing.net/endpoint"},
+			{"tcp://1.2.3.4:9000", "dynamic+https://relays.syncthing.net/endpoint"},
 		},
 		// Default stuff gets sucked into "default", the rest gets copied
 		{
-			{"tcp://0.0.0.0:22000", "tcp://1.2.3.4:22000"},
+			{"tcp://0.0.0.0:9000", "tcp://1.2.3.4:9000"},
 			{"dynamic+https://relays.syncthing.net/endpoint", "relay://other.example.com"},
-			{"default", "tcp://1.2.3.4:22000", "relay://other.example.com"},
+			{"default", "tcp://1.2.3.4:9000", "relay://other.example.com"},
 		},
 	}
 
